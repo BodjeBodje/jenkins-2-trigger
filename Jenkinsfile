@@ -6,14 +6,14 @@ pipeline {
     }
 
     stages {
+         stage('Clean Workspace') {
+            steps {
+                sh 'cleanWs()'
+            }
+        }
         stage('Build') {
             steps {
                 sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
-            }
-        }
-        stage('Clean') {
-            steps {
-                sh 'cleanWs()'
             }
         }
         stage('Login & Push') {
