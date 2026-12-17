@@ -16,7 +16,7 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', passwordVariable: 'password', usernameVariable: 'username')]) {
                     sh 'echo ${password} | docker login -u ${username} --password-stdin'
             }
-                sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG'
+                sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
                 sh 'docker logout'
         }
 }
