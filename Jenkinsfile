@@ -11,7 +11,6 @@ pipeline {
                 sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
             }
         }
-        stages {
         stage('Clean') {
             steps {
                 sh 'cleanWs()'
