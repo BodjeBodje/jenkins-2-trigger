@@ -6,7 +6,7 @@ pipeline {
     }
 
     stages {
-         stage('Clean Workspace') {
+         stage('Cleaning Workspace') {
             steps {
                 cleanWs()
             }
