@@ -8,7 +8,7 @@ pipeline {
     stages {
          stage('Clean Workspace') {
             steps {
-                sh 'cleanWs()'
+                cleanWs()
             }
         }
         stage('Build') {
