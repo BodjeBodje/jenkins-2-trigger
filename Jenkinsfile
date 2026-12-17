@@ -9,7 +9,8 @@ pipeline {
         }
         stage('Login & Push') {
             steps {
-                 withCredentials([usernamePassword(credentialsId: 'dockerhub', passwordVariable: 'password', usernameVariable: 'username')]) {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', passwordVariable: 'password', usernameVariable: 'username')]) {
+                    echo '${password} | docker login -u ${username} --password-stdin'
     // some block
                 sh 'docker push amadou11/jenkins-demo'
             }
