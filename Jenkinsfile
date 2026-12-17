@@ -4,10 +4,7 @@ pipeline {
     stages {
         stage('Hello') {
             steps {
-                echo 'Hello World'
-                sh 'whoami'
-                sh 'ls'
-                sh 'pwd'
+                sh 'docker build -t amadou11/jenkins-demo .'
             }
         }
     }
