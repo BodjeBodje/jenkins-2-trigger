@@ -5,6 +5,9 @@ pipeline {
         stage('Hello') {
             steps {
                 echo 'Hello World'
+                sh 'whoami'
+                sh 'ls'
+                sh 'pwd'
             }
         }
     }
