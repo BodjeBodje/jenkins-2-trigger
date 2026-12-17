@@ -6,11 +6,6 @@ pipeline {
     }
 
     stages {
-         stage('Cleaning Workspace') {
-            steps {
-                cleanWs()
-            }
-        }
         stage('Build') {
             steps {
                 sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
@@ -23,6 +18,11 @@ pipeline {
             }
                 sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
                 sh 'docker logout'
+        }
+        stage('Cleaning Workspace') {
+            steps {
+                cleanWs()
+            }
         }
 }
     }
