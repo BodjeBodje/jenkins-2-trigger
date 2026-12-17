@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh 'docker build -t ${IMAGE_NAME:$IMAGE_TAG} .'
+                sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
             }
         }
         stage('Login & Push') {
@@ -16,7 +16,7 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', passwordVariable: 'password', usernameVariable: 'username')]) {
                     sh 'echo ${password} | docker login -u ${username} --password-stdin'
             }
-                sh 'docker push ${IMAGE_NAME}:$IMAGE_TAG'
+                sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG'
         }
 }
     }
