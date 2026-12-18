@@ -20,6 +20,11 @@ pipeline {
                 sh 'docker logout'
         }
     }
+        stage('Trigger Build') {
+            steps {
+                build quietPeriod: 0, job: 'frontend-jenkens-2-update-config', parameters: [string(name: 'IMAGE_TAG', value: env.IMAGE_TAG)]
+            }
+        }
         stage('Cleaning Workspace') {
             steps {
                 cleanWs()
