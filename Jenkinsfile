@@ -22,7 +22,8 @@ pipeline {
     }
         stage('Trigger Build') {
             steps {
-                build quietPeriod: 0, job: 'frontend-jenkens-2-update-config', parameters: [string(name: 'IMAGE_TAG', value: env.IMAGE_TAG)]
+                build job: 'frontend-jenkens-2-update-config', parameters: [string(name: 'IMAGE_TAG', value: env.IMAGE_TAG)]
+                // build quietPeriod: 0, job: 'frontend-jenkens-2-update-config', parameters: [string(name: 'IMAGE_TAG', value: env.IMAGE_TAG)]
             }
         }
         stage('Cleaning Workspace') {
